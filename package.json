@@ -1,0 +1,17 @@
+{
+  "name": "extraosint",
+  "productName": "ExtraOsint",
+  "version": "1.0.0",
+  "description": "Offline OSINT and workflow boards",
+  "author": "ExtraDevs",
+  "license": "GPL-3.0",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "build": "electron-builder --linux AppImage --x64" },
+  "devDependencies": { "electron": "33.4.11", "electron-builder": "25.1.8" },
+  "build": {
+    "appId": "dev.extra.osint",
+    "files": ["main.js", "preload.js", "index.html", "app.js"],
+    "linux": { "target": "AppImage", "category": "Utility" },
+    "artifactName": "ExtraOsint-${version}-x86_64.AppImage"
+  }
+}

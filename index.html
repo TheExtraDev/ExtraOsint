@@ -1,0 +1,106 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src data:; style-src 'self' 'unsafe-inline'">
+<title>ExtraOsint</title>
+<style>
+:root{--accent:#8fa8ff;--bg:#17171a;--panel:#1f1f23;--line:#2c2c32;--text:#e9e9ec;--dim:#8a8a93}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100vh;display:flex;background:var(--bg);color:var(--text);font:14px Roboto,Inter,system-ui,sans-serif;overflow:hidden;user-select:none}
+button,input,select,textarea{font:inherit;color:inherit;background:none;border:0;border-radius:10px;padding:7px 10px}
+button{cursor:pointer;display:flex;align-items:center;gap:12px;color:var(--dim)}
+button:hover,button.on{background:#ffffff12;color:var(--text)}
+:focus-visible{outline:2px solid var(--accent)}
+input,select{background:#ffffff0d}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
+aside{width:256px;background:var(--panel);border-right:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+body.wide aside{display:none}
+aside b{font-size:17px;padding:6px 10px 14px}
+h4{margin:14px 10px 4px;font-weight:400;color:var(--dim);font-size:12px}
+.row{display:flex}.row>button:first-child{flex:1;text-align:left;overflow:hidden;white-space:nowrap}
+.row>button+button{padding:4px 7px;visibility:hidden}.row:hover>button,.row>button.fav{visibility:visible}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{height:56px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:6px;color:var(--dim);position:relative}
+header b{color:var(--text)}#shot{position:absolute;right:14px}#export{position:absolute;right:62px}.node img{display:block;width:20em;border-radius:8px;pointer-events:none}
+#stage{flex:1;position:relative;overflow:hidden;touch-action:none}
+#stage.dots{background-image:radial-gradient(#ffffff1c 1px,transparent 1.2px)}
+#stage.lines{background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px)}
+#world{position:absolute;transform-origin:0 0}
+#world svg{position:absolute;overflow:visible;width:1px;height:1px}
+path{fill:none;stroke:#b4b4bd;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+path.hit{stroke:transparent;stroke-width:14;cursor:pointer}
+text{fill:var(--dim);font-size:11px;text-anchor:middle}
+.node{position:absolute;width:max-content;min-width:40px;padding:5px 8px;border:1px solid transparent;border-radius:6px;white-space:pre;font-size:13px;line-height:1.35;cursor:move}
+.node:hover{border-color:var(--line)}.node.sel{border:1px dashed var(--accent)}.node.dim{opacity:.15}
+.node small{display:block;color:var(--dim)}
+.node textarea{display:block;width:300px;background:var(--panel);resize:both;user-select:text}
+.float{position:absolute;background:var(--panel);border-radius:16px;padding:6px;display:flex;gap:4px;box-shadow:0 6px 24px #0006}
+#tools{bottom:18px;left:50%;translate:-50%}
+#palette{bottom:78px;left:50%;translate:-50%}
+#palette button{width:22px;height:22px;border-radius:50%;padding:0}#palette button.on{outline:2px solid var(--accent);outline-offset:2px}
+#side{right:14px;top:70px;flex-direction:column}
+.bar{translate:-50% -100%;align-items:center;white-space:nowrap;z-index:5}.bar button{padding:6px 9px}.bar input{width:30px;height:30px;padding:4px}#more{display:flex;gap:4px}
+.h{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--accent);translate:-50% -50%;cursor:crosshair}
+.h.c{background:#fff;cursor:nwse-resize}
+[contenteditable]{outline:0;min-width:24px;cursor:text;user-select:text}
+#mini{position:absolute;left:14px;bottom:18px;background:var(--panel);border-radius:10px}
+#graph{position:absolute;inset:0;background:var(--bg)}
+#info{left:14px;top:14px;padding:10px 14px;color:var(--dim)}
+#box{position:absolute;border:1px solid var(--accent);background:#8fa8ff1a}
+#home{flex:1;overflow:auto;padding:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;align-content:start}
+#home button{height:110px;border:1px solid var(--line);align-items:flex-end;color:var(--text)}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;width:380px}
+dialog form{display:flex;flex-direction:column;gap:10px}
+option{background:var(--panel)}
+a{color:var(--accent)}small{color:var(--dim)}
+</style>
+<aside>
+<b>ExtraOsint</b>
+<button id="goHome" data-i="home">Главная</button>
+<button id="newBoard" data-i="plus">Новая доска</button>
+<button id="import" data-i="up">Импорт</button>
+<input id="filter" placeholder="Поиск досок">
+<div id="list"></div>
+<button id="settings" data-i="gear" style="margin-top:auto">Настройки</button>
+</aside>
+<main>
+<header><span id="crumb"></span><button id="rename" data-i="pen" title="Переименовать"></button><button id="export" title="Экспорт JSON">JSON</button><button id="shot" data-i="cam" title="Снимок PNG"></button></header>
+<div id="home"></div>
+<div id="stage">
+<div id="world"></div><div id="box" hidden></div>
+<div id="graph" hidden><canvas></canvas><div id="info" class="float"></div></div>
+<canvas id="mini" width="200" height="130" hidden></canvas>
+<div id="props" class="float bar" hidden><button data-a="minus">−</button><span id="size"></span><button data-a="plus">+</button><button data-a="b"><b>B</b></button><button data-a="i"><i>I</i></button><button data-a="s"><s>S</s></button><input type="color" id="color" title="Цвет текста"><input type="color" id="hl" title="Выделение"><button data-a="more">⋯</button><span id="more" hidden><select id="type"></select><button id="check">Проверить</button><button id="dup" data-i="copy" title="Дублировать"></button><button id="del" data-i="trash" title="Удалить"></button></span></div>
+<div id="edge" class="float bar" hidden><button data-e="curve" title="Кривая">∿</button><button data-e="straight" title="Прямая">╱</button><button data-e="solid">──</button><button data-e="dash">┄┄</button><button data-e="flip" title="Развернуть">⟳</button><button data-e="both" title="Стрелки с двух сторон">↔</button><input type="color" id="ecolor" value="#b4b4bd" title="Цвет линии"><button data-e="label" title="Подпись">T+</button><button data-e="del" data-i="trash" title="Удалить"></button></div>
+<div id="side" class="float">
+<button id="wide" data-i="full" title="Скрыть панель"></button>
+<button id="find" data-i="search" title="Поиск (Ctrl+F)"></button>
+<button id="undo" data-i="undo" title="Отменить (Ctrl+Z)"></button>
+<button id="redo" data-i="redo" title="Повторить (Ctrl+Y)"></button>
+<button id="fit" data-i="target" title="Показать всё"></button>
+<button id="g3d" data-i="cube" title="3D-граф (G)"></button>
+</div>
+<div id="palette" class="float" hidden></div>
+<div id="tools" class="float">
+<button data-tool="hand" data-i="hand" title="Рука (H)"></button>
+<button data-tool="move" data-i="move" title="Выбор (V)"></button>
+<button data-tool="text" data-i="text" title="Текст (T)"></button>
+<button data-tool="link" data-i="link" title="Связь (L)"></button>
+<button data-tool="pen" data-i="pen" title="Карандаш (P)"></button>
+<button data-tool="erase" data-i="erase" title="Ластик (E)"></button>
+<button id="map" data-i="map" title="Миникарта"></button>
+<button id="layout" data-i="spark" title="Выстроить цепочку"></button>
+</div>
+</div>
+</main>
+<dialog id="ask"><form method="dialog"><label id="askLabel"></label><input id="askInput" autocomplete="off"><div class="row"><button value="ok">Готово</button><button value="no" formnovalidate>Отмена</button></div></form></dialog>
+<dialog id="prefs"><form method="dialog">
+<label>Акцент <input type="color" id="accent"></label>
+<label>Фон (тёмный) <input type="color" id="bg"></label>
+<label>Сетка <select id="grid"><option value="dots">Точки</option><option value="lines">Линии</option><option value="none">Без сетки</option></select></label>
+<small id="dir"></small>
+<button type="button" id="pick">Выбрать или создать папку хранения</button>
+<button>Закрыть</button>
+<small>made by <a href="#" id="gh">ExtraDevs</a></small>
+</form></dialog>
+<script src="app.js"></script>
