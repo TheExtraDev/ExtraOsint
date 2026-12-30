@@ -2,7 +2,12 @@
 
 Офлайн-доски для OSINT и рабочих цепочек на Arch Linux (x86_64). Без регистрации, всё хранится локально.
 
+<details open>
+<summary>Скриншот интерфейса</summary>
 
+![ExtraOsint](assets/test.png)
+
+</details>
 
 ## Установка
 ```bash
