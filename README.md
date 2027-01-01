@@ -1,22 +1,31 @@
 # ExtraOsint
 
-Офлайн-доски для OSINT и рабочих цепочек на Arch Linux (x86_64). Без регистрации, всё хранится локально.
+Офлайн-доски для OSINT и рабочих цепочек на Arch Linux и Windows (x64). Без регистрации, всё хранится локально.
 
-<details open>
-<summary>Скриншот интерфейса</summary>
+**Версия 1.1.0** · [Список изменений](CHANGE.md)
 
-![ExtraOsint](assets/test.png)
+![Доска ExtraOsint](screenshots/board.png)
 
-</details>
+## Планета
+![Режим планеты](screenshots/planet.png)
+
+## Меню функций
+<img src="screenshots/menu.png" width="320" alt="Меню функций">
 
 ## Установка
+
+### Arch Linux
 ```bash
 sudo pacman -S --needed fuse2
-chmod +x ExtraOsint-1.0.0-x86_64.AppImage
-./ExtraOsint-1.0.0-x86_64.AppImage
+chmod +x ExtraOsint-1.1.0-x86_64.AppImage
+./ExtraOsint-1.1.0-x86_64.AppImage
 ```
 
+### Windows
+Запусти `ExtraOsint-1.1.0-win-x64.exe`, установка не нужна.
+
 ## Возможности
+- Планета и 3D-граф, меню из 30+ функций по Ctrl+K
 - Папки, избранное, поиск и переименование досок, выбор папки хранения
 - Текст прямо на холсте: размер, жирный, курсив, зачёркнутый, цвет, выделение
 - Стрелки двигаются вместе с текстом, подходят с любой стороны и изгибаются мышкой
@@ -55,10 +64,19 @@ npm install
 npm start
 npm run build
 ```
+`npm run build` собирает и AppImage, и `.exe`.
 Готовый AppImage появится в `dist/`.
 
 ## Данные
 По умолчанию `Документы/ExtraOsint`, каждая доска хранится в отдельном JSON-файле. Кнопка «Проверить» отправляет значение узла на внешний сайт, проверяйте только то, на что у вас есть законные основания.
+
+## Скриншоты Обновления!
+
+<img width="914" height="831" alt="planet" src="https://github.com/user-attachments/assets/4a848800-ee6a-42f6-877b-24f5acfd1174" />
+
+<img width="1908" height="1024" alt="board" src="https://github.com/user-attachments/assets/626052c9-eb24-4a5e-8bf9-4729e556b41c" />
+
+<img width="392" height="644" alt="menu" src="https://github.com/user-attachments/assets/3f69856a-bd72-4a30-9bdc-ae5e47f24579" />
 
 ## Лицензия
 GPL-3.0
